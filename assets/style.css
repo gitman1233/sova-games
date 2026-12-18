@@ -27,6 +27,7 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 .stop{position:absolute;width:150px;margin-left:-75px;text-align:center;padding:0;transition:transform .25s var(--ease)}
 .stop svg,.stop img{width:118px;height:118px;margin:auto;object-fit:contain}
 .stop b{display:block;font-weight:800;line-height:1.15;margin-top:4px;background:var(--cream);border-radius:10px}
+.stop b{text-wrap:balance}.stop b span{white-space:nowrap}
 .stop small{display:block;font-size:14px;color:var(--soft);line-height:1.25;margin-top:2px}
 @media(hover:hover){.stop:hover{transform:translateY(-5px)}}
 .stop:active{transform:scale(.96)}

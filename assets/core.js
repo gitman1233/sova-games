@@ -81,12 +81,13 @@ function parse(raw, stop) {
   const parts = [], gaps = [];
   let last = 0;
   text.replace(/\{([^}]*)\}/g, (m, letter, i) => {
-    parts.push(text.slice(last, i)); gaps.push({ letter }); last = i + m.length; return m;
+    const [right, own] = letter.split(':');
+    parts.push(text.slice(last, i)); gaps.push({ letter: right, own: own && [...own] }); last = i + m.length; return m;
   });
   parts.push(text.slice(last));
   const codes = gaps.length > 1 ? tail.split(/,(?! )/) : [tail];
   gaps.forEach((g, i) => {
-    g.options = stop.options || PAIRS[g.letter];
+    g.options = g.own || (stop.byLetter && stop.byLetter[g.letter]) || stop.options || PAIRS[g.letter];
     g.hint = hintFor(stop, codes[i] || '', g.letter, parts, i);
   });
   return { raw, parts, gaps, stop };
@@ -94,7 +95,11 @@ function parse(raw, stop) {
 function hintFor(stop, code, letter, parts, i) {
   if (stop.hints[code]) return stop.hints[code];
   if (stop.kind === 'prefix' && /^[а-яё]+$/.test(code)) return `Приставка «${code}-» не меняется, как бы она ни звучала.`;
+  if (stop.kind === 'oe' && /^[а-яё]+$/.test(code)) return `Есть родственное слово с Е: ${code}. Пишем Ё.`;
   if (code) return code;
+  if (stop.kind === 'oe') return 'Родственного слова с Е нет, поэтому О.';
+  if (stop.kind === 'cy') return letter === 'и' ? 'В корне после Ц пишем И.' : 'Исключения с Ы: цыган, на цыпочках, цыплёнок, цыкнуть, цыц, цыпки.';
+  if (stop.kind === 'sufa') return 'иа'.includes(letter) ? `После корня есть суффикс А, поэтому ${letter.toUpperCase()}.` : `Суффикса А после корня нет, поэтому ${letter.toUpperCase()}.`;
   const next = (parts[i + 1] || '')[0];
   if (stop.kind === 'zs') {
     if ('аеёиоуыэюя'.includes(next)) return `Дальше гласная «${next}», поэтому З.`;
@@ -185,7 +190,7 @@ function drawMap() {
     b.className = 'stop'; b.type = 'button'; b.style.left = x + 'px'; b.style.top = y + 'px';
     if (i < T.stops.length) {
       const st = [0, 1, 2].map(l => got(i, l)), sum = st[0] + st[1] + st[2];
-      b.innerHTML = `${MODE.icon(st)}<b>${T.stops[i].name}</b><small>${sum ? `${sum} из 9 звёзд` : 'Не начато'}</small>`;
+      b.innerHTML = `${MODE.icon(st)}<b>${T.stops[i].name.split(' ').map(x => `<span>${x}</span>`).join(' ')}</b><small>${sum ? `${sum} из 9 звёзд` : 'Не начато'}</small>`;
       b.onclick = () => pick(i);
     } else {
       const open = finalOpen(), s = got('final', 0);
@@ -211,7 +216,7 @@ function pick(i) {
   LEVELS.forEach((name, l) => {
     const b = document.createElement('button'), open = levelOpen(i, l), n = pool[i][l].length;
     b.className = 'level'; b.type = 'button'; b.disabled = !open;
-    const what = /[.!?]$/.test(pool[i][l][0].parts.at(-1)) ? 'Предложения' : 'Слов';
+    const what = sentences(i, l) ? 'Предложения' : 'Слов';
     b.innerHTML = `<span><b>${name}</b><small>${open ? `${what}: ${n}` : `Сначала пройди «${LEVELS[l - 1]}»`}</small></span>${open ? `<span class="stars">${stars(got(i, l))}</span>` : ''}`;
     b.onclick = () => { $('picker').close(); start(i, l); };
     box.append(b);
@@ -219,16 +224,20 @@ function pick(i) {
   $('picker').showModal();
 }
 
+const sentences = (s, l) => /[.!?]$/.test(pool[s][l][0].parts.at(-1));
+
 /* ---------- раунд ---------- */
 let R = null;
 function start(si, li, only) {
   let items;
   if (only) items = shuffle(only.slice());
   else if (si === 'final') {
+    // поровну из каждого раздела, предложения в финал не берём
+    const lists = T.stops.map((_, s) => [...draw(s, 1, 2), ...draw(s, sentences(s, 2) ? 1 : 2, 2)]);
     items = [];
-    T.stops.forEach((_, s) => items.push(...draw(s, 1, 2), ...draw(s, s === T.stops.length - 1 ? 1 : 2, 1)));
-    items = shuffle(items).slice(0, FINAL);
-  } else items = draw(si, li, si === T.stops.length - 1 && li === 2 ? 8 : ROUND);
+    for (let k = 0; items.length < FINAL && k < 4; k++) lists.forEach(l => { if (l[k] && items.length < FINAL && !items.includes(l[k])) items.push(l[k]); });
+    items = shuffle(items);
+  } else items = draw(si, li, sentences(si, li) ? 8 : ROUND);
   if (si !== 'final') save.at = si;
   store();
   R = { si, li, only: !!only, queue: items.slice(), total: items.length, done: 0, wrong: [], clean: 0 };

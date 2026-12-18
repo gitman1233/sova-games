@@ -29,7 +29,7 @@ window.MODE = {
 
     function place() {
       const off = Math.min(W * .29, 230), n = next.length;
-      next.forEach((b, i) => { b.home = W / 2 + (n === 2 ? (i ? off : -off) : (i - 1) * off * 1.08); b.x = b.home; b.h = past.at(-1).h + gap() * (n === 3 && i === 1 ? 1.16 : 1); });
+      next.forEach((b, i) => { b.home = W / 2 + (n === 2 ? (i ? off : -off) : (i - 1) * off * 1.08); b.x = b.home; b.h = past.at(-1).h + gap() * (n === 3 && i === 1 ? (W < 600 ? 1.3 : 1.16) : 1); });
     }
     function begin() {
       resize(); past = [{ x: W / 2, h: 0, ground: true }]; next = []; bits = []; jump = null; step = 0; cam = 0; time = 0; shown = 0;
@@ -90,7 +90,7 @@ window.MODE = {
 
     function tick(now) {
       const dt = prev ? Math.min(.05, (now - prev) / 1000) : 0; prev = now; time += dt; shown = Math.min(1, shown + dt * 3.5);
-      const sway = api.calm ? 0 : [0, 16, 30][q ? q.level : 0] * Math.min(1, W / 600 + .25);
+      const sway = api.calm ? 0 : [0, 16, 30][q ? q.level : 0] * (next.length > 2 ? .3 : 1) * Math.min(1, W / 600 + .25);
       next.forEach(b => { if (!b.state) b.x = b.home + Math.sin(time * 1.5 + b.seed) * sway; if (b.t !== undefined) b.t += dt; b.dip = Math.max(0, b.dip - dt * 2.5); });
       next = next.filter(b => !(b.state === 'fade' && b.t > .3) && !(b.state === 'break' && b.t > 1.2));
       if (limit && !jump && next.length && !next.some(b => b.state)) { left -= dt; if (left <= 0) timeout(); }
@@ -129,7 +129,7 @@ window.MODE = {
     }
     const half = y => Math.min(46, W * .085) + 5 * Math.sin((y - cam) * .012);   // половина толщины ствола
     function trunk() {
-      const bottom = Math.min(H, sy(0) + 14);
+      const bottom = Math.min(H + 60, sy(0) + 14);
       c.fillStyle = '#A9785A'; c.beginPath(); c.moveTo(W / 2 - half(0), 0);
       for (let y = 0; y <= bottom; y += 20) c.lineTo(W / 2 - half(y), y);
       for (let y = bottom; y >= 0; y -= 20) c.lineTo(W / 2 + half(y + 90), y);
@@ -161,7 +161,7 @@ window.MODE = {
     }
     function leaf(x, y, r, a, col) { c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = col; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(r, -r * .9, r * 2, 0); c.quadraticCurveTo(r, r * .9, 0, 0); c.fill(); c.restore(); }
     function sign(b) {
-      const r = Math.min(42, gap() * .21), x = b.x, y = sy(b.h) - r - 12, s = b.state === 'fade' ? Math.max(0, 1 - b.t / .3) : .6 + .4 * shown;
+      const r = Math.min(42, gap() * .21) * (next.length > 2 && W < 600 ? .78 : 1), x = b.x, y = sy(b.h) - r - 12, s = b.state === 'fade' ? Math.max(0, 1 - b.t / .3) : .6 + .4 * shown;
       c.save(); c.globalAlpha = b.state === 'fade' ? s : shown; c.translate(x, y); c.scale(s, s);
       c.fillStyle = '#4F7040'; c.beginPath(); c.moveTo(-r * 1.25, r * .5); c.bezierCurveTo(-r * 1.3, -r * .8, r * .2, -r * 1.35, r * 1.3, -r * .85); c.bezierCurveTo(r * 1.35, r * .5, r * .1, r * 1.4, -r * 1.25, r * .5); c.fill();
       c.strokeStyle = 'rgba(255,255,255,.28)'; c.lineWidth = 3; c.beginPath(); c.moveTo(-r * 1.1, r * .45); c.quadraticCurveTo(0, r * .2, r * 1.1, -r * .7); c.stroke();
