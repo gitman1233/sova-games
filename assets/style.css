@@ -55,8 +55,8 @@ dialog p{margin-top:10px}
 @keyframes pop{from{transform:scale(.2) rotate(-30deg);opacity:0}}
 
 /* ---------- игра ---------- */
-#play{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;position:relative;background:linear-gradient(#FDF8EF 40%,#FBE6DF)}
-.bar{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 12px 6px;width:100%;max-width:900px;margin:auto;flex:none}
+#play{height:100vh;height:100dvh;overflow:hidden;position:relative;background:var(--cream)}
+.bar{position:relative;z-index:3;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 12px 6px;width:100%;max-width:900px;margin:auto;flex:none}
 #play .bar{margin:0 auto}
 .icon{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none}
 .icon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -74,21 +74,7 @@ dialog p{margin-top:10px}
 @keyframes pulse{50%{box-shadow:inset 0 0 0 3px var(--wine),0 0 0 6px rgba(163,32,63,.14)}}
 #note{min-height:1.45em;margin-top:6px;color:var(--soft);font-size:16px;opacity:0;transition:opacity .2s}
 #note.show{opacity:1}
-.sky{flex:1;position:relative;min-height:0}
-.fruit{position:absolute;left:0;top:0;width:104px;height:104px;margin:-52px 0 0 -52px;display:grid;place-items:center;will-change:transform;z-index:2}
-.fruit svg{position:absolute;inset:0;width:100%;height:100%}
-.fruit span{position:relative;font-weight:900;font-size:46px;line-height:1;color:#fff;margin-top:12px}
-.fruit span.word{font-size:23px}
-.fruit.light span{color:var(--ink)}
-.fruit.bad{filter:grayscale(.9);opacity:.5}
-.ground{flex:none;height:clamp(120px,21vh,180px);position:relative}
-.ground svg{position:absolute;inset:0;width:100%;height:100%}
-#owl{position:absolute;left:50%;bottom:14px;height:clamp(118px,20vh,172px);width:auto;transform:translateX(-50%);z-index:1}
-#owl.hop{animation:hop .55s var(--ease)}
-#owl.no{animation:no .4s}
-@keyframes hop{40%{transform:translate(-50%,-26px) scale(1.04)}}
-@keyframes no{25%{transform:translateX(-56%)}75%{transform:translateX(-44%)}}
-.drop{position:absolute;width:14px;height:14px;border-radius:50%;pointer-events:none;z-index:2}
+#stage{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
 .flyer{position:fixed;left:0;top:0;font-weight:900;font-size:46px;line-height:1;color:var(--wine);pointer-events:none;z-index:9}
 
 .lesson{position:absolute;inset:auto 0 0;z-index:5;background:#fff;border-radius:28px 28px 0 0;box-shadow:0 -12px 50px rgba(67,19,34,.22);padding:22px 20px calc(22px + env(safe-area-inset-bottom));animation:up .35s var(--ease)}
@@ -117,6 +103,6 @@ dialog p{margin-top:10px}
 .errs b{display:block;font-size:19px;font-weight:800;line-height:1.3}
 #resErrors h3{font-size:20px;font-weight:800;text-align:left}
 
-@media(max-height:620px){.word-zone{min-height:92px}.ground{height:92px}#owl{height:92px}.fruit{width:84px;height:84px;margin:-42px 0 0 -42px}.fruit span{font-size:37px}.fruit span.word{font-size:19px}}
-@media(max-width:420px){.fruit{width:90px;height:90px;margin:-45px 0 0 -45px}.fruit span{font-size:40px}.fruit span.word{font-size:20px}.lesson img{width:74px}.stop{width:136px;margin-left:-68px}}
+@media(max-height:620px){.word-zone{min-height:92px}}
+@media(max-width:420px){.lesson img{width:74px}.stop{width:136px;margin-left:-68px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
