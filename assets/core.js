@@ -154,9 +154,12 @@ function beep(kind) {
 }
 
 /* ---------- экраны ---------- */
+let mapY = 0;
 function show(id) {
+  if (!$(id).hidden) return;                       // экран тот же: прокрутку не трогаем
+  if (!$('map').hidden) mapY = window.scrollY;
   ['map', 'play', 'result'].forEach(s => { $(s).hidden = s !== id; });
-  window.scrollTo(0, 0);
+  window.scrollTo(0, id === 'map' ? mapY : 0);     // на карту возвращаемся туда, откуда ушли
 }
 const got = (s, l) => save.stars[s + '-' + l] || 0;
 const finalOpen = () => OPEN_ALL || T.stops.every((_, s) => [0, 1, 2].some(l => got(s, l)));
@@ -381,7 +384,13 @@ addEventListener('keydown', e => {
   if ($('play').hidden || !R || busy || e.ctrlKey || e.metaKey) return;
   if (stage.key(e.key === '-' ? '' : e.key.toLowerCase())) e.preventDefault();
 });
-let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (!$('map').hidden) drawMap(); else if (R) { drawWord(); stage.resize(); } }, 150); });
+/* на телефоне высота окна меняется при каждой прокрутке (сворачивается адресная строка),
+   поэтому карту перерисовываем только при смене ширины */
+let rt, seenW = document.documentElement.clientWidth;
+addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => {
+  const w = document.documentElement.clientWidth, turned = w !== seenW; seenW = w;
+  if (!$('map').hidden) { if (turned) drawMap(); } else if (R) { drawWord(); stage.resize(); }
+}, 150); });
 window.GAME = { pool, parse, markup };
 drawMap();
 })();
