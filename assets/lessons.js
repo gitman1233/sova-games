@@ -23,6 +23,17 @@ window.LESSONS = [
   "icon": "<svg viewBox=\"0 0 118 118\" aria-hidden=\"true\"><ellipse cx=\"59\" cy=\"110\" rx=\"40\" ry=\"5\" fill=\"#F3DCD2\"/><rect x=\"12\" y=\"10\" width=\"94\" height=\"94\" rx=\"22\" fill=\"#86A570\"/><path d=\"M12 82v0c0 12 10 22 22 22h50c12 0 22-10 22-22v6c0 12-10 22-22 22H34c-12 0-22-10-22-22z\" fill=\"#5F7F4C\"/><path d=\"M37 104V81h22V59h22V37h25M37 81H24V48M59 59V28H36M81 59v28h12\" fill=\"none\" stroke=\"#F5E6CC\" stroke-width=\"13\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M27 23a3 3 0 110 .1M96 94a3 3 0 110 .1M21 34a3 3 0 110 .1\" stroke=\"#F3B7B4\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"37\" cy=\"81\" r=\"9\" fill=\"#A3203F\" stroke=\"#7C1631\" stroke-width=\"3\"/><circle cx=\"59\" cy=\"59\" r=\"9\" fill=\"#A3203F\" stroke=\"#7C1631\" stroke-width=\"3\"/><circle cx=\"81\" cy=\"37\" r=\"9\" fill=\"#A3203F\" stroke=\"#7C1631\" stroke-width=\"3\"/></svg>"
  },
  {
+  "n": 3,
+  "dir": "z03-stil",
+  "id": "z03-stil",
+  "title": "Стили речи",
+  "game": "Побег из библиотеки",
+  "group": "Текст и стиль",
+  "max": 57,
+  "tasks": 195,
+  "icon": "<svg viewBox=\"0 0 118 118\" aria-hidden=\"true\"><ellipse cx=\"59\" cy=\"111\" rx=\"42\" ry=\"5\" fill=\"#F3DCD2\"/><rect x=\"10\" y=\"20\" width=\"98\" height=\"90\" rx=\"10\" fill=\"#C4967A\"/><path d=\"M16 42h86M16 66h86M16 90h86\" stroke=\"#8A5B3F\" stroke-width=\"4\"/><path d=\"M19 26h7v14h-7zM28 29h6v11h-6zM20 50h6v14h-6zM28 47h6v17h-6zM19 74h7v14h-7zM28 71h6v17h-6zM85 27h6v13h-6zM93 25h7v15h-7zM85 48h7v16h-7zM94 51h6v13h-6zM85 73h6v15h-6zM93 70h7v18h-7z\" fill=\"#F6D3CB\"/><path d=\"M36 110V40a23 23 0 0146 0v70z\" fill=\"#5F2338\"/><path d=\"M40 110V41a19 19 0 0138 0v69z\" fill=\"#7C1631\"/><path d=\"M59 23v87\" stroke=\"#5F2338\" stroke-width=\"2.500\"/><rect x=\"34\" y=\"40\" width=\"50\" height=\"6\" rx=\"3\" fill=\"#D9A441\"/><circle cx=\"59\" cy=\"43\" r=\"8\" fill=\"#86A570\" stroke=\"#5F7F4C\" stroke-width=\"2.500\"/><path d=\"M55.500 43l2.500 2.800 4.500-5.300\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.400\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"34\" y=\"58\" width=\"50\" height=\"6\" rx=\"3\" fill=\"#D9A441\"/><circle cx=\"59\" cy=\"61\" r=\"8\" fill=\"#86A570\" stroke=\"#5F7F4C\" stroke-width=\"2.500\"/><path d=\"M55.500 61l2.500 2.800 4.500-5.300\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.400\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"34\" y=\"76\" width=\"50\" height=\"6\" rx=\"3\" fill=\"#D9A441\"/><circle cx=\"59\" cy=\"79\" r=\"8\" fill=\"#86A570\" stroke=\"#5F7F4C\" stroke-width=\"2.500\"/><path d=\"M55.500 79l2.500 2.800 4.500-5.300\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.400\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
+ },
+ {
   "n": 4,
   "dir": "z04-udareniya",
   "id": "z04-udareniya",
