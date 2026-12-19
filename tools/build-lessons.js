@@ -1,5 +1,5 @@
 // Собирает assets/lessons.js из готовых папок: node tools/build-lessons.js
-const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..');
+const fs = require('fs'), path = require('path'), vm = require('vm'), root = path.join(__dirname, '..');
 const G = ['Текст и стиль', 'Нормы языка', 'Орфография', 'Пунктуация', 'Выразительность и смысл'];
 const list = [
   [1, 'z01-svyaz', 'Средства связи', 'Мост', 0], [2, 'z02-znachenie', 'Значение слова', 'Лабиринт', 0], [3, 'z03-stil', 'Стили речи', 'Побег из библиотеки', 0],
@@ -14,7 +14,7 @@ for (const [n, dir, title, game, g] of list) {
   const page = path.join(root, dir, 'index.html');
   if (!fs.existsSync(page) || (only.length && !only.includes(dir))) continue;
   const mode = fs.readFileSync(page, 'utf8').match(/assets\/(mode-[\w-]+)\.js/)[1];
-  const load = f => { const window = {}; new Function('window', 'document', 'matchMedia', fs.readFileSync(path.join(root, f), 'utf8'))(window, {}, () => ({ matches: false })); return window; };
+  const load = f => { const c = { matchMedia: () => ({ matches: false }), document: {}, console }; c.window = c; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), c); return c; };
   const T = load(`${dir}/words.js`).TOPIC, M = load(`assets/${mode}.js`).MODE;
   out.push({ n, dir, id: T.id, title, game, group: G[g], max: T.stops.length * 9 + 3, tasks: T.stops.flatMap(s => s.levels).flat().length, icon: M.icon([1, 1, 1]) });
 }
