@@ -8,7 +8,7 @@
 window.TOPIC = {
   id: 'z20-raznye-svyazi',
   title: 'Разные виды связи',
-  sub: 'Задание 20 ЕГЭ',
+  sub: 'Задание 20 ЕГЭ, задания 4 и 5 ОГЭ',
   unit: 'Предложений', round: 7, final: 12,
   stops: [
     {

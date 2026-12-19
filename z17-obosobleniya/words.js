@@ -12,7 +12,7 @@
 window.TOPIC = {
   id: 'z17-obosobleniya',
   title: 'Обособления',
-  sub: 'Задание 17 ЕГЭ',
+  sub: 'Задание 17 ЕГЭ, задания 4 и 5 ОГЭ',
   unit: 'Предложений',
   round: 8,
   final: 14,

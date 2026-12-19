@@ -9,7 +9,7 @@
 window.TOPIC = {
   id: 'z11-suffiksy',
   title: 'Суффиксы',
-  sub: 'Задание 11 ЕГЭ',
+  sub: 'Задание 11 ЕГЭ, задания 6 и 7 ОГЭ',
   final: 18,
   stops: [
 

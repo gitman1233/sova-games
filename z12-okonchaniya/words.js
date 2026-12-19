@@ -9,7 +9,7 @@
 window.TOPIC = {
   id: 'z12-okonchaniya',
   title: 'Окончания',
-  sub: 'Задание 12 ЕГЭ',
+  sub: 'Задание 12 ЕГЭ, задания 6 и 7 ОГЭ',
   final: 18,
   stops: [
 

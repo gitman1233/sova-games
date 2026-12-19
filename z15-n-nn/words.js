@@ -8,7 +8,7 @@
 window.TOPIC = {
   id: 'z15-n-nn',
   title: 'Н и НН',
-  sub: 'Задание 15 ЕГЭ',
+  sub: 'Задание 15 ЕГЭ, задания 6 и 7 ОГЭ',
   unit: 'Слов',
   round: 12,
   final: 20,
