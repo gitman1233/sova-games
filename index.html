@@ -2,9 +2,26 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Игры с совёнком</title>
-<script>location.replace('pristavki/' + location.search);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FDF8EF">
+<title>Русский с совёнком: игры к ЕГЭ и ОГЭ</title>
+<link rel="icon" href="assets/img/wave.webp">
+<link rel="stylesheet" href="assets/style.css?v=5">
+<link rel="stylesheet" href="assets/hub.css?v=5">
 </head>
-<body><p><a href="pristavki/">Приставки: тропа совёнка</a></p></body>
+<body>
+<main class="hub">
+  <header class="map-head">
+    <img class="head-owl" src="assets/img/books.webp" alt="" width="247" height="352">
+    <div>
+      <h1>Русский с совёнком</h1>
+      <p id="hubSub"></p>
+      <a class="btn go" id="hubGo" href="#"></a>
+    </div>
+  </header>
+  <div id="hubList"></div>
+</main>
+<script src="assets/lessons.js?v=5"></script>
+<script src="assets/hub.js?v=5"></script>
+</body>
 </html>

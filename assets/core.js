@@ -1,8 +1,10 @@
 (() => {
 'use strict';
 const T = window.TOPIC, MODE = window.MODE;
+if (MODE.css) document.head.insertAdjacentHTML('beforeend', `<style>${MODE.css}</style>`);
 document.body.insertAdjacentHTML('afterbegin', `
 <main id="map" class="screen">
+  <a class="link all" href="../">Все уроки</a>
   <header class="map-head">
     <img class="head-owl" src="../assets/img/wave.webp" alt="" width="279" height="337">
     <div>
@@ -17,6 +19,7 @@ document.body.insertAdjacentHTML('afterbegin', `
 
 <main id="play" class="screen" hidden>
   <canvas id="stage"></canvas>
+  <div id="layer" class="layer" hidden></div>
   <div class="bar">
     <button class="icon" id="quit" type="button" aria-label="Вернуться на карту">
       <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
@@ -63,7 +66,7 @@ document.body.insertAdjacentHTML('afterbegin', `
 const $ = id => document.getElementById(id);
 const OPEN_ALL = new URLSearchParams(location.search).has('all'); // ссылка для учителя: ?all
 const CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const ROUND = 12, FINAL = 20;
+const ROUND = 12, FINAL = T.final || 20;
 const LEVELS = ['Лёгкий', 'Средний', 'Сложный'];
 const PAIRS = { о: ['о', 'а'], а: ['о', 'а'], е: ['е', 'и'], и: ['е', 'и'], д: ['д', 'т'], т: ['д', 'т'], з: ['з', 'с'], с: ['з', 'с'], б: ['б', 'п'], п: ['б', 'п'] };
 const KEY = 'sova-' + T.id;
@@ -75,6 +78,7 @@ const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } c
 
 /* ---------- разбор слов ---------- */
 function parse(raw, stop) {
+  if (typeof raw === 'object') return { raw, data: raw, parts: [''], gaps: [], stop };   // задание со своим устройством, его понимает режим
   const cut = raw.indexOf('|');
   const text = cut < 0 ? raw : raw.slice(0, cut);
   const tail = cut < 0 ? '' : raw.slice(cut + 1);
@@ -82,7 +86,7 @@ function parse(raw, stop) {
   let last = 0;
   text.replace(/\{([^}]*)\}/g, (m, letter, i) => {
     const [right, own] = letter.split(':');
-    parts.push(text.slice(last, i)); gaps.push({ letter: right, own: own && [...own] }); last = i + m.length; return m;
+    parts.push(text.slice(last, i)); gaps.push({ letter: right, own: own && (own.includes('/') ? own.split('/') : [...own]) }); last = i + m.length; return m;
   });
   parts.push(text.slice(last));
   const codes = gaps.length > 1 ? tail.split(/,(?! )/) : [tail];
@@ -93,7 +97,7 @@ function parse(raw, stop) {
   return { raw, parts, gaps, stop };
 }
 function hintFor(stop, code, letter, parts, i) {
-  if (stop.hints[code]) return stop.hints[code];
+  if (stop.hints && stop.hints[code]) return stop.hints[code];
   if (stop.kind === 'prefix' && /^[а-яё]+$/.test(code)) return `Приставка «${code}-» не меняется, как бы она ни звучала.`;
   if (stop.kind === 'oe' && /^[а-яё]+$/.test(code)) return `Есть родственное слово с Е: ${code}. Пишем Ё.`;
   if (code) return code;
@@ -123,7 +127,7 @@ function draw(si, li, n) {
   const opts = T.stops[si].options;
   if (opts && n >= 6) {
     const half = Math.floor(n / 2) - 1;
-    opts.forEach(o => pick.push(...order.filter(i => items[i].gaps[0].letter === o).slice(0, half)));
+    opts.forEach(o => pick.push(...order.filter(i => (items[i].data ? items[i].data.a : items[i].gaps[0].letter) === o).slice(0, half)));
   }
   for (const i of order) { if (pick.length >= n) break; if (!pick.includes(i)) pick.push(i); }
   pick = pick.slice(0, n);
@@ -219,7 +223,7 @@ function pick(i) {
   LEVELS.forEach((name, l) => {
     const b = document.createElement('button'), open = levelOpen(i, l), n = pool[i][l].length;
     b.className = 'level'; b.type = 'button'; b.disabled = !open;
-    const what = sentences(i, l) ? 'Предложения' : 'Слов';
+    const what = T.unit || (sentences(i, l) ? 'Предложения' : 'Слов');
     b.innerHTML = `<span><b>${name}</b><small>${open ? `${what}: ${n}` : `Сначала пройди «${LEVELS[l - 1]}»`}</small></span>${open ? `<span class="stars">${stars(got(i, l))}</span>` : ''}`;
     b.onclick = () => { $('picker').close(); start(i, l); };
     box.append(b);
@@ -240,11 +244,12 @@ function start(si, li, only) {
     items = [];
     for (let k = 0; items.length < FINAL && k < 4; k++) lists.forEach(l => { if (l[k] && items.length < FINAL && !items.includes(l[k])) items.push(l[k]); });
     items = shuffle(items);
-  } else items = draw(si, li, sentences(si, li) ? 8 : ROUND);
+  } else items = draw(si, li, T.round || (sentences(si, li) ? 8 : ROUND));
   if (si !== 'final') save.at = si;
   store();
   R = { si, li, only: !!only, queue: items.slice(), total: items.length, done: 0, wrong: [], clean: 0 };
   show('play');
+  $('layer').hidden = !MODE.dom;
   if (!stage) stage = MODE.create($('stage'), api);
   stage.begin();
   $('lesson').hidden = true;
@@ -258,7 +263,21 @@ function ask() {
   $('note').className = $('note').textContent ? 'show' : '';
   drawWord(); launch();
 }
+/* текст задания для режимов со своим устройством */
+function drawPrompt() {
+  const el = $('word'), html = MODE.prompt ? MODE.prompt(R.item.data) : '';
+  el.innerHTML = html || '';
+  const len = el.textContent.length, big = innerWidth > 800 ? 1.3 : 1;
+  el.style.setProperty('--fs', (len > 220 ? 16 : len > 150 ? 17.5 : len > 100 ? 19 : len > 60 ? 21 : len > 30 ? 26 : 36) * big + 'px');
+  document.querySelector('.word-zone').hidden = !html;
+  placeLayer();
+}
+function placeLayer() {
+  const z = document.querySelector('.word-zone'), top = (z.hidden ? document.querySelector('.bar') : z).getBoundingClientRect().bottom;
+  $('layer').style.top = Math.round(top - $('play').getBoundingClientRect().top) + 'px';
+}
 function drawWord() {
+  if (R.item.data) return drawPrompt();
   const { parts, gaps } = R.item, el = $('word');
   el.innerHTML = '';
   const len = parts.join('').length;
@@ -287,7 +306,24 @@ let stage = null, busy = false, timer = 0;
 const api = {
   calm: CALM,
   /* нижний край слова: ниже него режим рисует свои предметы */
-  top: () => document.querySelector('.word-zone').getBoundingClientRect().bottom,
+  top: () => { const z = document.querySelector('.word-zone'); return (z.hidden ? document.querySelector('.bar') : z).getBoundingClientRect().bottom; },
+  layer: $('layer'),
+  sfx: beep,
+  img: n => `../assets/img/${n}.webp`,
+  /* --- для заданий со своим устройством --- */
+  /* отметить ответ: звук и учёт ошибки; задание при этом не заканчивается */
+  mark(ok) { if (!R) return ok; busy = true; if (!ok) R.failed = true; beep(ok ? 'ok' : 'no'); return ok; },
+  /* снова разрешить ввод, если в задании несколько шагов */
+  free() { busy = false; },
+  isBusy: () => busy,
+  /* задание закончено: дальше следующее либо разбор ошибки */
+  done(delay = 1300) {
+    if (!R) return;
+    const round = R, d = R.item.data;
+    if (R.failed) { lesson({ hint: d.h || '' }); return; }
+    if (d.h) api.note(d.h);
+    timer = setTimeout(() => { if (R === round) { busy = false; step(); } }, d.h ? Math.max(delay, 1500) : delay);
+  },
   progress: () => R ? R.done / R.total : 1,
   note(text) { $('note').textContent = text; $('note').className = 'show'; },
   /* ученик выбрал букву; вернёт, верно ли */
@@ -317,17 +353,19 @@ const api = {
   }
 };
 function launch() {
+  if (R.item.data) { stage.ask({ data: R.item.data, level: R.si === 'final' ? 1 : R.li, stop: R.item.stop, index: R.done }); return; }
   const g = R.item.gaps[R.gap];
   stage.ask({ options: shuffle(g.options.slice()), level: R.si === 'final' ? 1 : R.li, long: R.item.parts.join('').length > 45 });
 }
 
 /* ---------- разбор ошибки ---------- */
 function lesson(g) {
-  const p = $('lessonWord'); p.innerHTML = markup(R.item, R.gap); p.classList.toggle('long', R.item.parts.join('').length > 40);
+  const p = $('lessonWord'); p.innerHTML = markup(R.item, R.gap); p.classList.toggle('long', p.textContent.length > 40); p.classList.toggle('xlong', p.textContent.length > 150);
   $('lessonHint').textContent = g.hint;
   $('lesson').hidden = false; $('next').focus({ preventScroll: true });
 }
 function markup(item, upto) {
+  if (item.data) return MODE.solution(item.data);
   const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
   return item.parts.map((p, i) => {
     if (i >= item.gaps.length) return esc(p);
@@ -369,7 +407,7 @@ function finish() {
   if (si !== 'final' && li < 2 && levelOpen(si, li + 1)) add(`Уровень «${LEVELS[li + 1]}»`, () => start(si, li + 1), wrong.length);
   else if (!wrong.length || !n) add('Сыграть ещё', () => start(si, li), wrong.length);
   add('На карту', drawMap, true);
-  $('resErrors').innerHTML = wrong.length ? `<h3>Слова, где были ошибки</h3><ul class="errs">${wrong.map(w => `<li><b>${markup(w)}</b>${[...new Set(w.gaps.map(g => g.hint))].join(' ')}</li>`).join('')}</ul>` : '';
+  $('resErrors').innerHTML = wrong.length ? `<h3>Где были ошибки</h3><ul class="errs">${wrong.map(w => `<li><b>${markup(w)}</b>${w.data ? w.data.h || '' : [...new Set(w.gaps.map(g => g.hint))].join(' ')}</li>`).join('')}</ul>` : '';
   R = null;
 }
 
@@ -391,6 +429,16 @@ addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => {
   const w = document.documentElement.clientWidth, turned = w !== seenW; seenW = w;
   if (!$('map').hidden) { if (turned) drawMap(); } else if (R) { drawWord(); stage.resize(); }
 }, 150); });
-window.GAME = { pool, parse, markup };
+/* для проверок: запустить раунд из выбранных заданий и ответить за ученика */
+window.GAME = {
+  pool, parse, markup,
+  start: (s, l, ids) => start(s, l, ids && ids.map(i => pool[s][l][i])),
+  state: () => ({ screen: ['map', 'play', 'result'].find(x => !$(x).hidden), lesson: !$('lesson').hidden, busy, item: R && R.item ? pool.flat(2).indexOf(R.item) : -1, gap: R ? R.gap : 0, done: R ? R.done : 0, total: R ? R.total : 0 }),
+  play(ok) {
+    if (R.item.data) return stage.auto(ok);
+    const g = R.item.gaps[R.gap];
+    return stage.key(ok ? g.letter : g.options.find(o => o !== g.letter));
+  }
+};
 drawMap();
 })();
