@@ -7,6 +7,7 @@ window.MODE = {
 .br-k{display:block;font-size:15px;font-weight:800;color:var(--wine);margin-bottom:4px;line-height:1.2}
 .br-t{display:block;max-width:700px;margin:auto;font-weight:700;line-height:1.34;text-wrap:pretty}
 .br-t .gap{min-width:3.6em;height:auto;min-height:1.3em;line-height:1.3em;padding:0 .4em;font-weight:800}
+.br-n{white-space:nowrap}
 .br-box{position:absolute;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:0 14px;max-width:860px;margin:auto}
 .br-p{flex:0 1 calc(50% - 5px);min-height:54px;padding:6px 18px;border-radius:12px;font-weight:800;font-size:18px;line-height:1.15;color:#431322;background:linear-gradient(#E9C39A,#D6A273 70%,#C48D5E);box-shadow:inset 0 0 0 2px #9B6A4C,0 5px 0 #8A5B3F,0 9px 14px rgba(67,19,34,.18);position:relative;animation:br-bob 3.2s ease-in-out infinite;transition:opacity .35s}
 .br-p:before,.br-p:after{content:"";position:absolute;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#8A5B3F}
@@ -17,8 +18,10 @@ window.MODE = {
 .br-box.drift .br-p{animation:none;transform:translateX(110vw) rotate(8deg);transition:transform .8s ease-in;pointer-events:none}
 @keyframes br-bob{50%{transform:translateY(-5px) rotate(.8deg)}}
 @keyframes br-in{from{transform:translateX(-60vw) rotate(-6deg);opacity:0}}
+@media(max-width:389px){.br-p{padding:6px 11px}.br-p:before{left:3px}.br-p:after{right:3px}}
 @media(min-width:700px){.br-p{flex:0 1 190px;font-size:20px}.br-k{font-size:17px}}
-@media(prefers-reduced-motion:reduce){.br-box .br-p,.br-box.in .br-p{animation:none!important}}`,
+@media(prefers-reduced-motion:reduce){.br-box .br-p,.br-box.in .br-p{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.word-zone,.word-zone *{transition:none!important}}`,
   icon(done) {
     const at = [[34, 60], [59, 64], [84, 60]];
     return `<svg viewBox="0 0 118 118" aria-hidden="true"><ellipse cx="59" cy="110" rx="40" ry="5" fill="#F3DCD2"/><path d="M14 78h90v14c0 8-6 14-14 14H28c-8 0-14-6-14-14z" fill="#B9D3CA"/><path d="M28 88q8-5 16 0t16 0 16 0 16 0" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/><path d="M6 58h16c4 16 2 30-4 44-8-4-12-12-12-22zM112 58H96c-4 16-2 30 4 44 8-4 12-12 12-22z" fill="#A9785A"/><path d="M4 54q10-6 20 0v8H4zM94 54q10-6 20 0v8H94z" fill="#86A570"/><path d="M20 30q39 34 78 0" fill="none" stroke="#8A5B3F" stroke-width="3.500"/><path d="M20 26v34M98 26v34" stroke="#8A5B3F" stroke-width="6" stroke-linecap="round"/><path d="M46 44v16M72 44v16" stroke="#8A5B3F" stroke-width="2.500"/>${at.map(([x, y], i) => `<rect x="${x - 11}" y="${y - 6}" width="22" height="12" rx="4" fill="${done[i] ? '#A3203F' : '#EBD3BC'}" stroke="${done[i] ? '#7C1631' : '#C4967A'}" stroke-width="2"/>`).join('')}</svg>`;
@@ -27,8 +30,8 @@ window.MODE = {
   /* текст задания: в фигурных скобках верное слово */
   right: d => d.t.match(/\{([^}]*)\}/)[1],
   prompt(d) {
-    const [a, b] = d.t.split(/\{[^}]*\}/);
-    return `<span class="br-k">${d.k || ''}</span><span class="br-t">${a}<span class="gap now">&nbsp;</span>${b}</span>`;
+    const [a, b] = d.t.split(/\{[^}]*\}/), mark = b.match(/^[^\sа-яё]*/i)[0];          // знак препинания не отрываем от пропуска
+    return `<span class="br-k">${d.k || ''}</span><span class="br-t">${a}<span class="br-n"><span class="gap now">&nbsp;</span>${mark}</span>${b.slice(mark.length)}</span>`;
   },
   solution: d => d.t.replace(/\{([^}]*)\}/, '<em>$1</em>'),
   check(d) {
