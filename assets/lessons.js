@@ -217,6 +217,30 @@ window.LESSONS = {
    "tasks": 171,
    "icon": "<svg viewBox=\"0 0 118 118\" aria-hidden=\"true\"><ellipse cx=\"59\" cy=\"111\" rx=\"46\" ry=\"5\" fill=\"#F3DCD2\"/>\n      <path d=\"M22 52l7-35a7 7 0 017-6h46a7 7 0 017 6l7 35z\" fill=\"#7C1631\"/><path d=\"M29 50l6-30a4 4 0 014-3h40a4 4 0 014 3l6 30z\" fill=\"#F8D9D2\"/><path d=\"M40 22l-5 27M59 19v30M78 22l5 27\" stroke=\"#F3B7B4\" stroke-width=\"2\"/>\n      <path d=\"M14 50h90v12H14z\" fill=\"#F8D9D2\"/><path d=\"M27 44c8-7 18-7 25 0l-3 15H30z\" fill=\"#A3203F\" stroke=\"none\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M51 45c6-9 18-9 24 0l-2 14H53z\" fill=\"#E9A23B\" stroke=\"none\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M73 46c5-7 14-7 19 0l-3 13H75z\" fill=\"#86A570\" stroke=\"none\" stroke-width=\"2\" stroke-linejoin=\"round\"/>\n      <path d=\"M12 58h94v42a8 8 0 01-8 8H20a8 8 0 01-8-8z\" fill=\"#A3203F\"/><path d=\"M12 58h94v8H12z\" fill=\"#BE3D58\"/><path d=\"M46 74a13 11 0 0126 0\" fill=\"none\" stroke=\"#5E1024\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n      <path d=\"M24 58v50M94 58v50\" stroke=\"#7C1631\" stroke-width=\"7\"/><rect x=\"18\" y=\"68\" width=\"12\" height=\"11\" rx=\"3\" fill=\"#E9A23B\"/><rect x=\"88\" y=\"68\" width=\"12\" height=\"11\" rx=\"3\" fill=\"#E9A23B\"/></svg>"
   },
+  "o02-osnova": {
+   "id": "o02-osnova",
+   "title": "Грамматическая основа",
+   "game": "Раскопки",
+   "max": 57,
+   "tasks": 180,
+   "icon": "<svg viewBox=\"0 0 118 118\" aria-hidden=\"true\"><ellipse cx=\"59\" cy=\"111\" rx=\"46\" ry=\"5\" fill=\"#F3DCD2\"/><path d=\"M6 108C10 60 34 40 60 40s48 22 52 68z\" fill=\"#EBCB98\"/><path d=\"M6 108c3-14 8-26 14-35 10 8 20 3 30 10s22 0 32 5 12-4 18-8c6 10 10 20 12 28z\" fill=\"#D9AC75\"/><path d=\"M14 92c14-6 24 4 38 0s22 4 34 0 14 2 20 2l4 14H8z\" fill=\"#C5905D\"/><path d=\"M60 42V10\" stroke=\"#8A5B3F\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M60 10h32l-7 9 7 9H60z\" fill=\"#A3203F\"/><g transform=\"translate(31 74) rotate(-14) scale(1.25)\"><path d=\"M-9-2c-4-5-9 1-5 4-4 3 0 8 5 5h17c4 4 9-1 6-5 4-4-1-8-6-4z\" fill=\"#FFF6E2\" stroke=\"#7C1631\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g><g transform=\"translate(59 60) rotate(8) scale(1.25)\"><path d=\"M-9-2c-4-5-9 1-5 4-4 3 0 8 5 5h17c4 4 9-1 6-5 4-4-1-8-6-4z\" fill=\"#FFF6E2\" stroke=\"#7C1631\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g><g transform=\"translate(86 76) rotate(16) scale(1.25)\"><path d=\"M-9-2c-4-5-9 1-5 4-4 3 0 8 5 5h17c4 4 9-1 6-5 4-4-1-8-6-4z\" fill=\"#FFF6E2\" stroke=\"#7C1631\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g></svg>"
+  },
+  "o03-sintaksis": {
+   "id": "o03-sintaksis",
+   "title": "Синтаксический анализ",
+   "game": "Паспортный контроль",
+   "max": 57,
+   "tasks": 179,
+   "icon": "<svg viewBox=\"0 0 118 118\" aria-hidden=\"true\"><ellipse cx=\"59\" cy=\"111\" rx=\"40\" ry=\"5\" fill=\"#F3DCD2\"/><path d=\"M26 14h62c5 0 8 3 8 8v74c0 5-3 8-8 8H26z\" fill=\"#7C1631\"/><path d=\"M20 10h60c5 0 8 3 8 8v76c0 5-3 8-8 8H20z\" fill=\"#A3203F\"/><path d=\"M20 10h7v92h-7z\" fill=\"#7C1631\"/><circle cx=\"58\" cy=\"38\" r=\"16\" fill=\"none\" stroke=\"#F3CF8E\" stroke-width=\"3\"/><path d=\"M49 32l5 3h8l5-3v10c0 6-4 9-9 9s-9-3-9-9z\" fill=\"#F3CF8E\"/><path d=\"M40 63h36\" stroke=\"#F3CF8E\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"38\" cy=\"83\" r=\"8\" fill=\"#FFFDF6\" stroke=\"#86A570\" stroke-width=\"3\"/><path d=\"M34 83l3 3 5-6\" fill=\"none\" stroke=\"#4F7040\" stroke-width=\"2.800\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"58\" cy=\"83\" r=\"8\" fill=\"#FFFDF6\" stroke=\"#86A570\" stroke-width=\"3\"/><path d=\"M54 83l3 3 5-6\" fill=\"none\" stroke=\"#4F7040\" stroke-width=\"2.800\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"78\" cy=\"83\" r=\"8\" fill=\"#FFFDF6\" stroke=\"#86A570\" stroke-width=\"3\"/><path d=\"M74 83l3 3 5-6\" fill=\"none\" stroke=\"#4F7040\" stroke-width=\"2.800\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
+  },
+  "o09-slovosochetaniya": {
+   "id": "o09-slovosochetaniya",
+   "title": "Словосочетания",
+   "game": "Фокусник",
+   "max": 57,
+   "tasks": 180,
+   "icon": "<svg viewBox=\"0 0 118 118\" aria-hidden=\"true\"><ellipse cx=\"59\" cy=\"111\" rx=\"42\" ry=\"5\" fill=\"#F3DCD2\"/><path d=\"M18 54c20 10 62 10 82 0l-8 52c-16 6-50 6-66 0z\" fill=\"#431322\"/><path d=\"M21 70c20 9 56 9 76 0l-2 14c-20 8-52 8-72 0z\" fill=\"#A3203F\"/><ellipse cx=\"59\" cy=\"52\" rx=\"52\" ry=\"12\" fill=\"#5E2233\"/><ellipse cx=\"59\" cy=\"53\" rx=\"37\" ry=\"7\" fill=\"#2C0B16\"/><g transform=\"translate(30 36) rotate(-14) scale(1.050)\"><path d=\"M0-17l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z\" fill=\"#E9A23B\" stroke=\"#C07F22\" stroke-width=\"2.500\" stroke-linejoin=\"round\"/></g><g transform=\"translate(59 26) rotate(0) scale(1.050)\"><path d=\"M0-17l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z\" fill=\"#E9A23B\" stroke=\"#C07F22\" stroke-width=\"2.500\" stroke-linejoin=\"round\"/></g><g transform=\"translate(88 36) rotate(14) scale(1.050)\"><path d=\"M0-17l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z\" fill=\"#E9A23B\" stroke=\"#C07F22\" stroke-width=\"2.500\" stroke-linejoin=\"round\"/></g></svg>"
+  },
   "o10-soderzhanie": {
    "id": "o10-soderzhanie",
    "title": "Содержание текста",
@@ -369,6 +393,19 @@ window.LESSONS = {
     ]
    ],
    [
+    "Синтаксис",
+    [
+     [
+      2,
+      "o02-osnova"
+     ],
+     [
+      3,
+      "o03-sintaksis"
+     ]
+    ]
+   ],
+   [
     "Пунктуация, задания 4 и 5",
     [
      [
@@ -436,6 +473,10 @@ window.LESSONS = {
      [
       8,
       "z07-formy"
+     ],
+     [
+      9,
+      "o09-slovosochetaniya"
      ]
     ]
    ],
