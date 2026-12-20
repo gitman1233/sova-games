@@ -241,6 +241,14 @@ window.LESSONS = {
    "tasks": 179,
    "icon": "<svg viewBox=\"0 0 118 118\" aria-hidden=\"true\"><ellipse cx=\"59\" cy=\"111\" rx=\"40\" ry=\"5\" fill=\"#F3DCD2\"/><path d=\"M26 14h62c5 0 8 3 8 8v74c0 5-3 8-8 8H26z\" fill=\"#7C1631\"/><path d=\"M20 10h60c5 0 8 3 8 8v76c0 5-3 8-8 8H20z\" fill=\"#A3203F\"/><path d=\"M20 10h7v92h-7z\" fill=\"#7C1631\"/><circle cx=\"58\" cy=\"38\" r=\"16\" fill=\"none\" stroke=\"#F3CF8E\" stroke-width=\"3\"/><path d=\"M49 32l5 3h8l5-3v10c0 6-4 9-9 9s-9-3-9-9z\" fill=\"#F3CF8E\"/><path d=\"M40 63h36\" stroke=\"#F3CF8E\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"38\" cy=\"83\" r=\"8\" fill=\"#FFFDF6\" stroke=\"#86A570\" stroke-width=\"3\"/><path d=\"M34 83l3 3 5-6\" fill=\"none\" stroke=\"#4F7040\" stroke-width=\"2.800\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"58\" cy=\"83\" r=\"8\" fill=\"#FFFDF6\" stroke=\"#86A570\" stroke-width=\"3\"/><path d=\"M54 83l3 3 5-6\" fill=\"none\" stroke=\"#4F7040\" stroke-width=\"2.800\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"78\" cy=\"83\" r=\"8\" fill=\"#FFFDF6\" stroke=\"#86A570\" stroke-width=\"3\"/><path d=\"M74 83l3 3 5-6\" fill=\"none\" stroke=\"#4F7040\" stroke-width=\"2.800\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
   },
+  "o04-znaki": {
+   "id": "o04-znaki",
+   "title": "Тире, двоеточие, кавычки",
+   "game": "Кондитерская",
+   "max": 66,
+   "tasks": 210,
+   "icon": "<svg viewBox=\"0 0 118 118\" aria-hidden=\"true\"><ellipse cx=\"59\" cy=\"112\" rx=\"40\" ry=\"4.500\" fill=\"#F3DCD2\"/><path d=\"M52 100h14l6 10H46z\" fill=\"#D9A98F\"/><rect x=\"12\" y=\"95\" width=\"94\" height=\"8\" rx=\"4\" fill=\"#C98F72\"/><rect x=\"20\" y=\"70\" width=\"78\" height=\"25\" rx=\"6\" fill=\"#A3203F\" stroke=\"#7C1631\" stroke-width=\"2\"/><path d=\"M21 77v-1q0-5 5-5h66q5 0 5 5v1a9.50 9.8 0 01-19.00 0a9.50 9.8 0 01-19.00 0a9.50 9.8 0 01-19.00 0a9.50 9.8 0 01-19.00 0z\" fill=\"#FFF6EC\"/><rect x=\"30\" y=\"45\" width=\"58\" height=\"25\" rx=\"6\" fill=\"#E9A23B\" stroke=\"#7C1631\" stroke-width=\"2\"/><path d=\"M31 52v-1q0-5 5-5h46q5 0 5 5v1a7.00 7.3 0 01-14.00 0a7.00 7.3 0 01-14.00 0a7.00 7.3 0 01-14.00 0a7.00 7.3 0 01-14.00 0z\" fill=\"#FFF6EC\"/><rect x=\"40\" y=\"20\" width=\"38\" height=\"25\" rx=\"6\" fill=\"#F0A070\" stroke=\"#7C1631\" stroke-width=\"2\"/><path d=\"M41 27v-1q0-5 5-5h26q5 0 5 5v1a4.50 4.8 0 01-9.00 0a4.50 4.8 0 01-9.00 0a4.50 4.8 0 01-9.00 0a4.50 4.8 0 01-9.00 0z\" fill=\"#FFF6EC\"/><circle cx=\"59\" cy=\"14\" r=\"7\" fill=\"#A3203F\"/><path d=\"M60 8q3-6 10-5\" fill=\"none\" stroke=\"#5F7F4C\" stroke-width=\"2.500\" stroke-linecap=\"round\"/></svg>"
+  },
   "o09-slovosochetaniya": {
    "id": "o09-slovosochetaniya",
    "title": "Словосочетания",
@@ -256,6 +264,22 @@ window.LESSONS = {
    "max": 39,
    "tasks": 84,
    "icon": "<svg viewBox=\"0 0 118 118\" aria-hidden=\"true\"><rect x=\"8\" y=\"8\" width=\"102\" height=\"102\" rx=\"30\" fill=\"#A9CDC6\"/><path d=\"M8 40V38a30 30 0 0130-30h42a30 30 0 0130 30v2c-9 5-17 5-26 0s-17-5-25 0-17 5-25 0-17-5-26 0z\" fill=\"#DCEBE2\"/><path d=\"M8 84c20-8 40 4 60 0s30-6 42 0a30 30 0 01-30 26H38A30 30 0 018 84z\" fill=\"#F0DDB8\"/>\n      <path d=\"M59 22v12M59 22h9\" stroke=\"#7C1631\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"48\" y=\"30\" width=\"22\" height=\"12\" rx=\"5\" fill=\"#7C1631\"/><rect x=\"26\" y=\"38\" width=\"66\" height=\"32\" rx=\"16\" fill=\"#A3203F\"/><path d=\"M26 54h66\" stroke=\"#F8D9D2\" stroke-width=\"4\"/><path d=\"M26 46l-9-6v28l9-6z\" fill=\"#E9A23B\"/><circle cx=\"62\" cy=\"54\" r=\"12\" fill=\"#E9A23B\"/><circle cx=\"62\" cy=\"54\" r=\"8.500\" fill=\"#FDF3DF\"/><circle cx=\"59\" cy=\"54\" r=\"1.800\" fill=\"#431322\"/><circle cx=\"65\" cy=\"54\" r=\"1.800\" fill=\"#431322\"/>\n      <path d=\"M14 87c0 7 6 10 13 10s13-3 13-10z\" fill=\"#DC8F90\"/><path d=\"M14 82c0-10 6-15 13-15s13 5 13 15z\" fill=\"#F3B7B4\" opacity=\".8\"/><ellipse cx=\"27\" cy=\"87\" rx=\"13\" ry=\"4\" fill=\"#FFF6EE\"/><circle cx=\"27\" cy=\"83\" r=\"5.500\" fill=\"#fff\" stroke=\"#E5C9B8\"/><path d=\"M46 95c0 7 6 10 13 10s13-3 13-10z\" fill=\"#DE9A63\"/><path d=\"M46 90c0-10 6-15 13-15s13 5 13 15z\" fill=\"#F6C79B\" opacity=\".8\"/><ellipse cx=\"59\" cy=\"95\" rx=\"13\" ry=\"4\" fill=\"#FFF6EE\"/><circle cx=\"59\" cy=\"91\" r=\"5.500\" fill=\"#fff\" stroke=\"#E5C9B8\"/><path d=\"M78 87c0 7 6 10 13 10s13-3 13-10z\" fill=\"#D9AE57\"/><path d=\"M78 82c0-10 6-15 13-15s13 5 13 15z\" fill=\"#F3D79A\" opacity=\".8\"/><ellipse cx=\"91\" cy=\"87\" rx=\"13\" ry=\"4\" fill=\"#FFF6EE\"/><circle cx=\"91\" cy=\"83\" r=\"5.500\" fill=\"#fff\" stroke=\"#E5C9B8\"/></svg>"
+  },
+  "o11-sredstva": {
+   "id": "o11-sredstva",
+   "title": "Средства выразительности",
+   "game": "Фотоохота",
+   "max": 66,
+   "tasks": 201,
+   "icon": "<svg viewBox=\"0 0 118 118\" aria-hidden=\"true\"><ellipse cx=\"59\" cy=\"111\" rx=\"40\" ry=\"5\" fill=\"#F3DCD2\"/><g transform=\"translate(28 34) rotate(-12)\"><rect x=\"-20\" y=\"-23\" width=\"40\" height=\"46\" rx=\"4\" fill=\"#fff\" stroke=\"#E9C6BD\" stroke-width=\"2\"/><rect x=\"-15\" y=\"-18\" width=\"30\" height=\"28\" rx=\"2\" fill=\"#CFE0BF\"/><g transform=\"translate(0 -4)\"><path d=\"M-1 0C-6-11-13-9-12-3c1 4 6 5 11 3zM1 0C6-11 13-9 12-3c-1 4-6 5-11 3zM-1 1c-6 0-9 4-6 7s6-2 6-7zM1 1c6 0 9 4 6 7s-6-2-6-7z\" fill=\"#A3203F\"/></g></g><g transform=\"translate(90 34) rotate(12)\"><rect x=\"-20\" y=\"-23\" width=\"40\" height=\"46\" rx=\"4\" fill=\"#fff\" stroke=\"#E9C6BD\" stroke-width=\"2\"/><rect x=\"-15\" y=\"-18\" width=\"30\" height=\"28\" rx=\"2\" fill=\"#F9DDE0\"/><g transform=\"translate(0 -4)\"><path d=\"M-1 0C-6-11-13-9-12-3c1 4 6 5 11 3zM1 0C6-11 13-9 12-3c-1 4-6 5-11 3zM-1 1c-6 0-9 4-6 7s6-2 6-7zM1 1c6 0 9 4 6 7s-6-2-6-7z\" fill=\"#6B2A55\"/></g></g><g transform=\"translate(59 28) rotate(0)\"><rect x=\"-20\" y=\"-23\" width=\"40\" height=\"46\" rx=\"4\" fill=\"#fff\" stroke=\"#E9C6BD\" stroke-width=\"2\"/><rect x=\"-15\" y=\"-18\" width=\"30\" height=\"28\" rx=\"2\" fill=\"#FBE0CF\"/><g transform=\"translate(0 -4)\"><path d=\"M-1 0C-6-11-13-9-12-3c1 4 6 5 11 3zM1 0C6-11 13-9 12-3c-1 4-6 5-11 3zM-1 1c-6 0-9 4-6 7s6-2 6-7zM1 1c6 0 9 4 6 7s-6-2-6-7z\" fill=\"#E9A23B\"/></g></g><path d=\"M44 60l5-8h20l5 8z\" fill=\"#7C1631\"/><rect x=\"19\" y=\"59\" width=\"80\" height=\"48\" rx=\"11\" fill=\"#A3203F\"/><path d=\"M19 76h80v10H19z\" fill=\"#7C1631\"/><circle cx=\"59\" cy=\"83\" r=\"19\" fill=\"#FFF6E4\"/><circle cx=\"59\" cy=\"83\" r=\"14\" fill=\"#6B2A55\"/><circle cx=\"54\" cy=\"78\" r=\"4.500\" fill=\"#F3B7B4\"/><rect x=\"80\" y=\"64\" width=\"12\" height=\"7\" rx=\"3\" fill=\"#E9A23B\"/></svg>"
+  },
+  "o12-leksika": {
+   "id": "o12-leksika",
+   "title": "Лексический анализ",
+   "game": "Филворд",
+   "max": 57,
+   "tasks": 180,
+   "icon": "<svg viewBox=\"0 0 118 118\" aria-hidden=\"true\"><ellipse cx=\"59\" cy=\"112\" rx=\"42\" ry=\"4.500\" fill=\"#F3DCD2\"/><rect x=\"12\" y=\"13\" width=\"94\" height=\"94\" rx=\"12\" fill=\"#A9785A\"/><rect x=\"18\" y=\"19\" width=\"82\" height=\"82\" rx=\"8\" fill=\"#8A5B3F\"/><rect x=\"20.5\" y=\"21.5\" width=\"24\" height=\"24\" rx=\"5\" fill=\"#A3203F\" stroke=\"#7C1631\" stroke-width=\"1.500\"/><text x=\"32.5\" y=\"39.5\" text-anchor=\"middle\" font-family=\"Nunito,sans-serif\" font-weight=\"900\" font-size=\"17\" fill=\"#fff\">Б</text><rect x=\"47\" y=\"21.5\" width=\"24\" height=\"24\" rx=\"5\" fill=\"#A3203F\" stroke=\"#7C1631\" stroke-width=\"1.500\"/><text x=\"59\" y=\"39.5\" text-anchor=\"middle\" font-family=\"Nunito,sans-serif\" font-weight=\"900\" font-size=\"17\" fill=\"#fff\">У</text><rect x=\"73.5\" y=\"21.5\" width=\"24\" height=\"24\" rx=\"5\" fill=\"#A3203F\" stroke=\"#7C1631\" stroke-width=\"1.500\"/><text x=\"85.5\" y=\"39.5\" text-anchor=\"middle\" font-family=\"Nunito,sans-serif\" font-weight=\"900\" font-size=\"17\" fill=\"#fff\">К</text><rect x=\"20.5\" y=\"48\" width=\"24\" height=\"24\" rx=\"5\" fill=\"#E9A23B\" stroke=\"#7C1631\" stroke-width=\"1.500\"/><text x=\"32.5\" y=\"66\" text-anchor=\"middle\" font-family=\"Nunito,sans-serif\" font-weight=\"900\" font-size=\"17\" fill=\"#fff\">В</text><rect x=\"47\" y=\"48\" width=\"24\" height=\"24\" rx=\"5\" fill=\"#E9A23B\" stroke=\"#7C1631\" stroke-width=\"1.500\"/><text x=\"59\" y=\"66\" text-anchor=\"middle\" font-family=\"Nunito,sans-serif\" font-weight=\"900\" font-size=\"17\" fill=\"#fff\">Ы</text><rect x=\"73.5\" y=\"48\" width=\"24\" height=\"24\" rx=\"5\" fill=\"#E9A23B\" stroke=\"#7C1631\" stroke-width=\"1.500\"/><text x=\"85.5\" y=\"66\" text-anchor=\"middle\" font-family=\"Nunito,sans-serif\" font-weight=\"900\" font-size=\"17\" fill=\"#fff\">С</text><rect x=\"20.5\" y=\"74.5\" width=\"24\" height=\"24\" rx=\"5\" fill=\"#6B2A55\" stroke=\"#7C1631\" stroke-width=\"1.500\"/><text x=\"32.5\" y=\"92.5\" text-anchor=\"middle\" font-family=\"Nunito,sans-serif\" font-weight=\"900\" font-size=\"17\" fill=\"#fff\">Л</text><rect x=\"47\" y=\"74.5\" width=\"24\" height=\"24\" rx=\"5\" fill=\"#6B2A55\" stroke=\"#7C1631\" stroke-width=\"1.500\"/><text x=\"59\" y=\"92.5\" text-anchor=\"middle\" font-family=\"Nunito,sans-serif\" font-weight=\"900\" font-size=\"17\" fill=\"#fff\">О</text><rect x=\"73.5\" y=\"74.5\" width=\"24\" height=\"24\" rx=\"5\" fill=\"#6B2A55\" stroke=\"#7C1631\" stroke-width=\"1.500\"/><text x=\"85.5\" y=\"92.5\" text-anchor=\"middle\" font-family=\"Nunito,sans-serif\" font-weight=\"900\" font-size=\"17\" fill=\"#fff\">В</text></svg>"
   },
   "o13-sochinenie": {
    "id": "o13-sochinenie",
@@ -435,6 +459,10 @@ window.LESSONS = {
     [
      [
       "",
+      "o04-znaki"
+     ],
+     [
+      "",
       "z16-odnorodnye"
      ],
      [
@@ -511,6 +539,14 @@ window.LESSONS = {
      [
       10,
       "o10-soderzhanie"
+     ],
+     [
+      11,
+      "o11-sredstva"
+     ],
+     [
+      12,
+      "o12-leksika"
      ]
     ]
    ],
